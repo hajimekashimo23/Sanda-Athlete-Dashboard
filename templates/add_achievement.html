@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ t("add_achievement") }}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            background:
+                linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                url("{{ url_for('static', filename='images/team.jpeg') }}");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .navbar {
+            background: rgba(0,0,0,0.75);
+            padding: 15px 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 60px auto;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        input, textarea, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 12px;
+        }
+
+        button {
+            background: #0d6efd;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div>{{ t("add_achievement") }}</div>
+    <div>
+        <a href="{{ url_for('dashboard') }}">{{ t("dashboard") }}</a>
+        <a href="{{ url_for('achievements') }}">{{ t("achievements") }}</a>
+        <a href="{{ url_for('profile') }}">{{ t.profile }}</a>
+        <a href="{{ url_for('logout') }}">{{ t("logout") }}</a>
+        <a href="{{ url_for('set_language', lang='en') }}">EN</a>
+        <a href="{{ url_for('set_language', lang='id') }}">ID</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="card">
+        <h2>➕ {{ t("add_achievement") }}</h2>
+
+        <form method="POST">
+            <input type="text" name="title" placeholder="Title" required>
+            <textarea name="description" placeholder="Description" required></textarea>
+
+            <select name="level" required>
+                <option value="">Select Level</option>
+                <option value="Local">Local (10 pts)</option>
+                <option value="Regional">Regional (25 pts)</option>
+                <option value="National">National (50 pts)</option>
+                <option value="International">International (100 pts)</option>
+            </select>
+
+            <button type="submit">{{ t("add_achievement") }}</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

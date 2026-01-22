@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ t("leaderboard") }}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            background:
+                linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                url("{{ url_for('static', filename='images/team.jpeg') }}");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .navbar {
+            background: rgba(0,0,0,0.75);
+            padding: 15px 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #343a40;
+            color: white;
+        }
+
+        .me {
+            background: #0d6efd22;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div>{{ t("leaderboard") }}</div>
+    <div>
+        <a href="{{ url_for('dashboard') }}">{{ t("dashboard") }}</a>
+        <a href="{{ url_for('achievements') }}">{{ t("achievements") }}</a>
+        <a href="{{ url_for('profile') }}">{{ t.profile }}</a>
+        <a href="{{ url_for('logout') }}">{{ t("logout") }}</a>
+        <a href="{{ url_for('set_language', lang='en') }}">EN</a>
+        <a href="{{ url_for('set_language', lang='id') }}">ID</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="card">
+        <h2>🏆 {{ t("leaderboard") }}</h2>
+
+        {% if leaderboard %}
+        <table>
+            <tr>
+                <th>{{ t("rank") }}</th>
+                <th>Athlete</th>
+                <th>{{ t("points") }}</th>
+            </tr>
+
+            {% for user in leaderboard %}
+            <tr class="{% if user.id == current_user.id %}me{% endif %}">
+                <td>{{ loop.index }}</td>
+                <td>{{ user.full_name }}</td>
+                <td>{{ user.total_points }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+            <p>{{ t("no_data") }}</p>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>

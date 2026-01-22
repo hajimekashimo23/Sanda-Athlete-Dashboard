@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ t("dashboard") }}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            background:
+                linear-gradient(
+                    rgba(0,0,0,0.55),
+                    rgba(0,0,0,0.55)
+                ),
+                url("{{ url_for('static', filename='images/team.jpeg') }}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: rgba(0,0,0,0.75);
+            padding: 15px 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(6px);
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+            font-weight: bold;
+        }
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+        /* CONTAINER */
+        .container {
+            padding: 40px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* GLASS CARD */
+        .card {
+            background: rgba(255,255,255,0.9);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        }
+
+        .card h3 {
+            margin-top: 0;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        /* QUICK ACTION ICONS */
+        .quick-actions li {
+            font-size: 16px;
+        }
+
+        /* LANGUAGE SWITCH */
+        .lang {
+            margin-left: 10px;
+            opacity: 0.8;
+        }
+
+        .lang:hover {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div><strong>{{ t("dashboard") }}</strong></div>
+    <div>
+        <a href="{{ url_for('dashboard') }}">{{ t("dashboard") }}</a>
+        <a href="{{ url_for('achievements') }}">{{ t("achievements") }}</a>
+        <a href="{{ url_for('profile') }}">{{ t.profile }}</a>
+        <a href="{{ url_for('leaderboard') }}">{{ t("leaderboard") }}</a>
+        <a href="{{ url_for('logout') }}">{{ t("logout") }}</a>
+
+        <a class="lang" href="{{ url_for('set_language', lang='en') }}">EN</a>
+        <a class="lang" href="{{ url_for('set_language', lang='id') }}">ID</a>
+    </div>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+    <!-- WELCOME -->
+    <div class="card">
+        <h3>👋 {{ t("welcome") }}</h3>
+        <p>
+            Hello, <strong>{{ current_user.full_name }}</strong>!
+        </p>
+        <p>{{ t("dashboard_intro") }}</p>
+        <ul>
+            <li>{{ t("view_achievements") }}</li>
+            <li>{{ t("track_progress") }}</li>
+            <li>{{ t("monthly_leaderboard") }}</li>
+            <li>{{ t("practice_tests") }}</li>
+        </ul>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="card">
+        <h3>⚡ Quick Actions</h3>
+        <ul class="quick-actions">
+            <li>📜 <a href="{{ url_for('achievements') }}">{{ t("achievements") }}</a></li>
+            <li>🏆 {{ t("leaderboard") }} (soon)</li>
+            <li>📝 {{ t("practice_tests") }} (soon)</li>
+        </ul>
+    </div>
+
+</div>
+
+</body>
+</html>

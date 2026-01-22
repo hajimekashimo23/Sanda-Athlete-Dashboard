@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="{{ current_lang }}">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}App{% endblock %}</title>
+</head>
+<body>
+
+<nav>
+    <a href="{{ url_for('dashboard') }}">{{ t("dashboard") }}</a>
+    <a href="{{ url_for('achievements') }}">{{ t("achievements") }}</a>
+    <a href="{{ url_for('profile') }}">{{ t.profile }}</a>
+    <a href="{{ url_for('leaderboard') }}">{{ t("leaderboard") }}</a>
+
+    <!-- LANGUAGE SWITCH -->
+    <span style="float:right;">
+        <a href="{{ url_for('set_language', lang='en') }}">EN</a>
+        |
+        <a href="{{ url_for('set_language', lang='id') }}">ID</a>
+    </span>
+</nav>
+
+<hr>
+
+{% block content %}{% endblock %}
+
+</body>
+</html>
